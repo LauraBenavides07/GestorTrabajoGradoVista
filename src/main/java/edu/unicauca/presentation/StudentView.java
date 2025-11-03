@@ -39,8 +39,8 @@ public class StudentView extends JFrame {
         // Logo
         JLabel lblLogo = new JLabel();
         lblLogo.setBounds(20, 10, 100, 100);
-        ImageIcon logo = new ImageIcon("C:\\Universidad\\Semestre 6\\Ing software II\\Teoría\\Ing-Software-2\\Img\\100.png");
-        Image img = logo.getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+        ImageIcon logo = new ImageIcon("/edu/unicauca/resources/logo.png");
+        Image img = logo.getImage().getScaledInstance(90, 90, Image.SCALE_SMOOTH);
         lblLogo.setIcon(new ImageIcon(img));
         panelHeader.add(lblLogo);
 
