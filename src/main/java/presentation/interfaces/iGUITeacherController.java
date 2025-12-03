@@ -3,7 +3,7 @@ package presentation.interfaces;
 import edu.unicauca.presentation.TeacherView;
 /**
  * Contrato para los controladores del modulo de profesor
- * @see GUITeacher
+ * @see iGUITeacher
  * 
  * @author javiersolanop777
  */
