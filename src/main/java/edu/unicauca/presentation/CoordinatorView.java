@@ -1,15 +1,17 @@
 package edu.unicauca.presentation;
 
 import edu.unicauca.components.RoundPanel;
+import java.awt.Color;
+import java.awt.Dimension;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.GridBagLayout;
+import javax.swing.JScrollPane; // Importación necesaria
+import javax.swing.JTable; // Importación necesaria
 import presentation.interfaces.iGUICoordinator;
 
 /**
@@ -23,6 +25,11 @@ public class CoordinatorView extends JFrame implements iGUICoordinator {
     private JComboBox<String> statusComboBox;
     private JComboBox<String> modalityComboBox;
 
+    // NUEVOS COMPONENTES: Tabla y botón de asignación
+    private JTable anteproyectoTable;
+    private JButton assignEvaluatorsButton;
+    private JScrollPane tableScrollPane;
+
     public CoordinatorView() {
         initComponents();
     }
@@ -35,12 +42,21 @@ public class CoordinatorView extends JFrame implements iGUICoordinator {
         return backLoginButton;
     }
 
+    // NUEVOS GETTERS PARA EL CONTROLADOR
+    public JTable getAnteproyectoTable() {
+        return anteproyectoTable;
+    }
+
+    public JButton getAssignEvaluatorsButton() {
+        return assignEvaluatorsButton;
+    }
+
     public void showMessage(String message, int messageType) {
         JOptionPane.showMessageDialog(this, message, "Módulo de coordinador", messageType);
     }
 
     private void initComponents() {
-        // --- Header Panel ---
+        // --- Header Panel (sin cambios) ---
         javax.swing.JPanel headerPanel = new javax.swing.JPanel();
         headerPanel.setBackground(new Color(15, 71, 151));
         headerPanel.setPreferredSize(new Dimension(1234, 150));
@@ -75,7 +91,7 @@ public class CoordinatorView extends JFrame implements iGUICoordinator {
         headerPanel.add(moduleLabel);
         headerPanel.add(backLoginButton);
 
-        // --- Menu Panel ---
+        // --- Menu Panel (sin cambios) ---
         javax.swing.JPanel menuPanel = new javax.swing.JPanel();
         menuPanel.setBackground(new Color(240, 240, 240));
         menuPanel.setLayout(null);
@@ -119,7 +135,23 @@ public class CoordinatorView extends JFrame implements iGUICoordinator {
         mainPanel.add(modalityLabel);
         mainPanel.add(modalityComboBox);
 
-        // --- Contenedor principal ---
+        // --- AÑADIENDO LA TABLA Y EL BOTÓN ---
+        String[] columnNames = {"ID", "Título", "Modalidad", "Estado"};
+        Object[][] data = {};
+        anteproyectoTable = new JTable(data, columnNames);
+        tableScrollPane = new JScrollPane(anteproyectoTable);
+        tableScrollPane.setBounds(50, 150, 700, 300);
+        mainPanel.add(tableScrollPane);
+
+        assignEvaluatorsButton = new JButton("Asignar Evaluadores");
+        assignEvaluatorsButton.setBounds(580, 480, 170, 35);
+        assignEvaluatorsButton.setBackground(new Color(15, 71, 151));
+        assignEvaluatorsButton.setForeground(Color.WHITE);
+        mainPanel.add(assignEvaluatorsButton);
+        // --- FIN DE AÑADIDO ---
+
+
+        // --- Contenedor principal (sin cambios) ---
         javax.swing.JPanel container = new javax.swing.JPanel();
         container.setLayout(null);
 

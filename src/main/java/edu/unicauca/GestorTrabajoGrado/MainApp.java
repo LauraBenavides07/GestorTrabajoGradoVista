@@ -1,43 +1,96 @@
 package edu.unicauca.GestorTrabajoGrado;
 
+// Importaciones necesarias para el Coordinador
+import edu.unicauca.presentation.CoordinatorView;
+import edu.unicauca.presentation.CoordinatorController;
+// Importaciones existentes
 import presentation.interfaces.TeacherController;
-import edu.unicauca.presentation.LoginFrame;
 import edu.unicauca.presentation.ApiClient;
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import javax.swing.*;
+import java.io.IOException;
 
 public class MainApp {
     public static void main(String[] args) {
-        // Ejemplo de uso después del login
         try {
-            // 1. Login (esto debería venir de tu LoginFrame)
-            String loginResponse = ApiClient.login("fobando@unicauca.edu.co", "Profesor123$");
+            // 1. Login con las credenciales solicitadas: jefe1 / Jefe1
+            String loginResponse = ApiClient.login("jefe1", "Jefe1");
 
-            // Parsear respuesta para obtener user info
-            Gson gson = new Gson();
-            JsonObject userData = gson.fromJson(loginResponse, JsonObject.class);
+            // 2. Obtener el rol del usuario logueado (Se obtiene del ApiClient estático)
+            String userRole = ApiClient.getCurrentUserRole();
 
-            // 2. Crear controlador y pasar credenciales
-            TeacherController controller = new TeacherController();
+            // 3. Inicializar el controlador basado en el rol
+            if ("JEFE_DEPARTAMENTO".equals(userRole) || "COORDINADOR".equals(userRole)) {
 
-            if (userData.has("id") && userData.has("role") && userData.has("email")) {
-                controller.setUserCredentials(
-                        userData.get("id").getAsString(),
-                        userData.get("role").getAsString(),
-                        userData.get("email").getAsString()
-                );
+                // Iniciar el flujo del Coordinador
+                CoordinatorView coordinatorView = new CoordinatorView();
+                CoordinatorController coordinatorController = new CoordinatorController(coordinatorView);
+                coordinatorController.run();
+
+                JOptionPane.showMessageDialog(null, "Login exitoso como Jefe/Coordinador", "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
+
+            } else if ("DOCENTE".equals(userRole) || "EVALUADOR".equals(userRole)) {
+
+                // Iniciar el flujo del Docente/Evaluador
+                TeacherController teacherController = new TeacherController();
+                // Nota: El TeacherController debe gestionar su vista internamente
+                teacherController.run();
+
+                JOptionPane.showMessageDialog(null, "Login exitoso como Docente/Evaluador", "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
+
             } else {
-                // Si el login no devuelve esos campos, usar valores por defecto
-                controller.setUserCredentials("2", "DOCENTE", "docente@unicauca.edu.co");
+                JOptionPane.showMessageDialog(null, "Rol de usuario no soportado: " + userRole, "Error de Rol", JOptionPane.ERROR_MESSAGE);
             }
 
-            // 3. Ejecutar controlador
-            controller.run();
-
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            // Si falla el login por credenciales (Error 401) o conexión.
+            JOptionPane.showMessageDialog(null, "Error al iniciar sesión: " + e.getMessage(), "Error de Autenticación", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }
+    // Archivo: MainApp.java
+
+//    public static void main(String[] args) {
+//        // Ejecutar la interfaz de usuario en el Event Dispatch Thread de Swing
+//        SwingUtilities.invokeLater(() -> {
+//            try {
+//                // 1. CAMBIAR CREDENCIALES: Iniciar sesión como Docente/Evaluador
+//                // para probar el flujo de evaluación.
+//                // Reemplaza con credenciales válidas si las de mock son diferentes.
+//                String loginResponse = ApiClient.login("docente1", "Docente1");
+//
+//                // 2. Obtener el rol del usuario logueado
+//                String userRole = ApiClient.getCurrentUserRole();
+//
+//                // 3. Inicializar el controlador basado en el rol
+//                if ("JEFE_DEPARTAMENTO".equals(userRole) || "COORDINADOR".equals(userRole)) {
+//
+//                    // Iniciar el flujo del Coordinador
+//                    CoordinatorView coordinatorView = new CoordinatorView();
+//                    // El controlador está en el paquete edu.unicauca.presentation
+//                    edu.unicauca.presentation.CoordinatorController coordinatorController = new edu.unicauca.presentation.CoordinatorController(coordinatorView);
+//                    coordinatorController.run();
+//
+//                    JOptionPane.showMessageDialog(null, "Login exitoso como Jefe/Coordinador", "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
+//
+//                } else if ("DOCENTE".equals(userRole) || "EVALUADOR".equals(userRole)) {
+//
+//                    // Iniciar el flujo del Docente/Evaluador
+//                    // El controlador gestionará la TeacherView y la EvaluatorView internamente
+//                    TeacherController teacherController = new TeacherController();
+//                    teacherController.run();
+//
+//                    JOptionPane.showMessageDialog(null, "Login exitoso como Docente/Evaluador", "Bienvenido", JOptionPane.INFORMATION_MESSAGE);
+//
+//                } else {
+//                    JOptionPane.showMessageDialog(null, "Rol de usuario no soportado: " + userRole, "Error de Rol", JOptionPane.ERROR_MESSAGE);
+//                }
+//
+//            } catch (Exception e) {
+//                // Si falla el login por credenciales (Error 401) o conexión.
+//                JOptionPane.showMessageDialog(null, "Error al iniciar sesión: " + e.getMessage(), "Error de Autenticación", JOptionPane.ERROR_MESSAGE);
+//                e.printStackTrace();
+//            }
+//        });
+//    }
+
 }
